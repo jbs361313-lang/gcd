@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>유클리드 호제법 과정</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    background: #f4f4f4;
+  }
+  input {
+    width: 100px;
+    padding: 5px;
+    margin: 5px;
+  }
+  button {
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  #result {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<h2>유클리드 호제법 (최대공약수 과정)</h2>
+
+<input type="number" id="a" placeholder="숫자 A">
+<input type="number" id="b" placeholder="숫자 B">
+<button onclick="calculateGCD()">계산</button>
+
+<div id="result"></div>
+
+<script>
+function calculateGCD() {
+    let a = parseInt(document.getElementById("a").value);
+    let b = parseInt(document.getElementById("b").value);
+    let result = document.getElementById("result");
+
+    result.innerHTML = "<h3>과정</h3>";
+
+    if (isNaN(a) || isNaN(b)) {
+        result.innerHTML += "숫자를 입력하세요.";
+        return;
+    }
+
+    result.innerHTML += `초기값: a=${a}, b=${b}<br><br>`;
+
+    while (b !== 0) {
+        let r = a % b;
+        result.innerHTML += `${a} ÷ ${b} = 나머지 ${r}<br>`;
+        a = b;
+        b = r;
+    }
+
+    result.innerHTML += `<br><b>최대공약수: ${a}</b>`;
+}
+</script>
+
+</body>
+</html>
